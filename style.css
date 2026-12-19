@@ -1,0 +1,390 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #edf0f5;
+  --ink: #101b33;
+  --muted: #4f5b77;
+  --line: #c9d0df;
+  --accent: #2447f5;
+
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1424;
+    --ink: #e8ecf6;
+    --muted: #9aa5c0;
+    --line: #27304a;
+    --accent: #7c96ff;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1424;
+  --ink: #e8ecf6;
+  --muted: #9aa5c0;
+  --line: #27304a;
+  --accent: #7c96ff;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* ---------- Layout ---------- */
+.shell {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.brand {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.role {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 2.5rem;
+}
+
+.side nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.side nav a {
+  display: block;
+  padding: 0.3rem 0 0.3rem 0.9rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.side nav a:hover,
+.side nav a[aria-current="true"] {
+  color: var(--ink);
+  border-left-color: var(--accent);
+}
+
+.theme {
+  margin-top: auto;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+
+.theme:hover {
+  border-color: var(--accent);
+}
+
+main {
+  padding: 4rem 3rem 3rem 2rem;
+  min-width: 0;
+}
+
+main > section {
+  margin-bottom: 6rem;
+}
+
+main > section.hero {
+  margin-bottom: 7rem;
+  padding-top: 2rem;
+}
+
+/* ---------- Hero ---------- */
+.hero h1 {
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6.4vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 16ch;
+}
+
+.lede {
+  max-width: 34rem;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+/* ---------- Section headings ---------- */
+section h2 {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  color: var(--muted);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Work ---------- */
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 11rem;
+  gap: 1.5rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.year {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.what {
+  display: block;
+}
+
+.title {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.desc {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+.stack {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.row:hover .title {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- About ---------- */
+.prose {
+  max-width: 36rem;
+}
+
+#about .prose {
+  margin-top: 1.5rem;
+}
+
+.facts {
+  margin: 2rem 0 0;
+  max-width: 40rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* ---------- Contact ---------- */
+#contact .prose {
+  margin-top: 1.5rem;
+}
+
+.mail {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.mail:hover {
+  color: var(--accent);
+}
+
+.elsewhere {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.elsewhere a:hover {
+  color: var(--accent);
+}
+
+footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 52rem) {
+  .shell {
+    display: block;
+  }
+
+  .side {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    padding: 1.25rem 1rem 0;
+  }
+
+  .role {
+    display: none;
+  }
+
+  .side nav {
+    flex-direction: row;
+    gap: 1rem;
+    order: 3;
+    width: 100%;
+  }
+
+  .side nav a {
+    padding: 0.2rem 0;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .side nav a:hover,
+  .side nav a[aria-current="true"] {
+    border-bottom-color: var(--accent);
+  }
+
+  .theme {
+    margin: 0 0 0 auto;
+  }
+
+  main {
+    padding: 2.5rem 1rem 2rem;
+  }
+
+  main > section {
+    margin-bottom: 4rem;
+  }
+
+  main > section.hero {
+    margin-bottom: 4.5rem;
+    padding-top: 0;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .facts div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
